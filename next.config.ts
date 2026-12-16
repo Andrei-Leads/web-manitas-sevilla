@@ -1,0 +1,24 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+
+  transpilePackages: ["@andrei-leads/core"],
+  images: {
+    formats: ["image/webp"],
+    // 60: miniaturas del planificador y del «antes» (40–64 px); 85: el resto (solo WebP: el AVIF a 75 emborronaba las fotos).
+    qualities: [60, 75, 85, 90],
+  },
+
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
