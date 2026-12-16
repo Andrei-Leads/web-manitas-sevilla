@@ -129,7 +129,7 @@ export default defineSiteConfig({
   // Lo que dicen sus carteles («Trabajos garantizados», «Servicio rápido, limpio, ecológico» con una bici).
   garantias: ["Trabajos garantizados", "Servicio rápido y limpio", "Vamos en bici: servicio ecológico"],
   marcas: [],
-  imagenesHero: [ficha("hero-bici-persianero.webp", "Bici de El Manitas con el cajón «Carpintero persianero, arreglos» y la bolsa de herramientas")],
+  imagenesHero: [ficha("persiana-mural.webp", "Persiana naranja del local pintada con el dibujo de El Manitas, martillo y formón en mano, bajo el rótulo «Carpintero persianero»")],
   galeria: [],
   empresa: {
     // PROVISIONAL: escrita con lo que cuentan sus carteles; revisar con él.
@@ -138,6 +138,7 @@ export default defineSiteConfig({
       "Salimos del taller con la bici y la bolsa de herramientas. Servicio rápido, limpio y a domicilio.",
     ],
     imagenes: [
+      ficha("local-coche.webp", "Fachada naranja y azul de El Manitas, carpintero persianero, con su coche rotulado delante"),
       ficha("local-rico-cejudo.webp", "Fachada naranja y azul del local de El Manitas, con la lista de arreglos en los carteles"),
       ficha("bici-persianero.webp", "Cajón de la bici con el rótulo «Carpintero persianero» y el teléfono 954 047 385"),
     ],
