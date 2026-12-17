@@ -1,20 +1,21 @@
-import { mensajeGeneral, mensajeServicio, mensajeTrabajo, minusculaInicial, type Servicio, type SiteConfig, type Trabajo } from "@andrei-leads/core";
+import { mensajeGeneral, mensajeServicio, minusculaInicial, type Servicio, type SiteConfig } from "@andrei-leads/core";
 
-import { MENSAJE_BASE, mensajePorServicio } from "@/lib/asistente";
+/*
+ * Mensajes de WhatsApp de «La persiana», de usted como los carteles del taller. Los de core
+ * (MENSAJE_GENERICO, MENSAJE_NO_ENCONTRADA) tratan de vosotros: aquí se pasan los propios.
+ */
 
-export { MENSAJE_NO_ENCONTRADA } from "@andrei-leads/core";
+/** Cabecera, hero, barra, contacto y cierres: `contacto.mensajeWhatsapp` o este. */
+export const MENSAJE_INICIO = "Hola, les escribo desde la web. Necesito un manitas; les mando una foto de lo que hay que hacer.";
 
-/** Inicio, cápsula, barra móvil, contacto y CTA: el del cliente o el de «A medida» (encargo §3). */
-export function mensajeInicio(contacto: Pick<SiteConfig["contacto"], "mensajeWhatsapp">): string {
-  return mensajeGeneral(contacto, MENSAJE_BASE);
+/** La 404 (canvas NoEncontrada). */
+export const MENSAJE_NO_ENCONTRADA = "Hola, he llegado a una página de su web que no existe. Necesito un manitas.";
+
+export function mensajeInicio(contacto: SiteConfig["contacto"]) {
+  return mensajeGeneral(contacto, MENSAJE_INICIO);
 }
 
-/** Ficha de servicio: `mensajeWhatsapp` del servicio o «Hola, quiero presupuesto para {servicio}. Os mando foto y medidas del hueco.». */
-export function mensajeDeServicio(servicio: Pick<Servicio, "titulo" | "mensajeWhatsapp">): string {
-  return mensajeServicio(servicio, (t) => mensajePorServicio(minusculaInicial(t)));
-}
-
-/** Ficha de trabajo: el de core («Hola, he visto el trabajo «{titulo}» y quiero algo parecido.»). */
-export function mensajeDeTrabajo(trabajo: Pick<Trabajo, "titulo">): string {
-  return mensajeTrabajo(trabajo);
+/** Cada servicio manda su mensaje de site.config; sin él, uno de usted con su título. */
+export function mensajeDeServicio(servicio: Servicio) {
+  return mensajeServicio(servicio, (t) => `Hola, necesito ayuda con ${minusculaInicial(t)}. Les mando una foto.`);
 }

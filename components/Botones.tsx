@@ -1,44 +1,60 @@
-import { BotonLlamada, BotonWhatsApp, telefonoVisible, type SiteConfig } from "@andrei-leads/core";
+import type { ReactNode } from "react";
+import { BotonLlamada, BotonWhatsApp, LogoWhatsApp } from "@andrei-leads/core";
 
-import { IconoTelefono, IconoWhatsApp } from "@/components/Iconos";
+import { IconoTelefono } from "@/components/Iconos";
+import { telefonoTres } from "@/lib/telefono";
 import { cn } from "@/lib/utils";
 
-type Props = {
-  contacto: Pick<SiteConfig["contacto"], "telefono" | "whatsapp">;
-  mensaje: string;
-  /** Texto del botón de WhatsApp (el servicio o el trabajo van en el mensaje, no aquí). */
-  textoWhatsapp?: string;
-  /** Texto del botón de llamada (por defecto «Llamar al {teléfono}»). */
-  textoLlamar?: string;
-  /**
-   * "claro": sobre crema o blanco (cta-claro + llamar-contorno). "pleno": sobre el campo de color
-   * (cta-pleno en miel + llamar-pleno con contorno crema).
-   */
-  tono?: "claro" | "pleno";
-  className?: string;
-};
-
-/**
- * Pareja de CTAs de cierre de bloque (mapa de CTAs de la entrega): [WhatsApp] + [Llamar], en fila
- * en cuanto caben (cada uno 260–380 px), uno encima de otro en móvil. Sin WhatsApp, «Llamar» pasa a
- * relleno y ocupa el sitio de los dos.
+/*
+ * Variantes de botón del canvas (Sistema · Botones y estados). Todos son BotonLlamada o
+ * BotonWhatsApp de core; aquí solo se decide el aspecto. Estados en globals.css y persiana.css.
  */
-export function Pareja({ contacto, mensaje, textoWhatsapp = "Escribir por WhatsApp", textoLlamar, tono = "claro", className }: Props) {
-  const conWa = !!contacto.whatsapp;
-  const claseWa = tono === "pleno" ? "boton-acento" : "boton-primario";
-  const claseLlamar = conWa ? (tono === "pleno" ? "boton-contorno-pleno" : "boton-contorno") : claseWa;
+
+/** boton-llamar: azul relleno con sombra dura. Sin `children`, el número de tres en tres. */
+export function Llamar({ telefono, children, compacto, className }: { telefono: string; children?: ReactNode; compacto?: boolean; className?: string }) {
   return (
-    <div className={cn("flex flex-wrap gap-3", className)}>
-      {contacto.whatsapp && (
-        <BotonWhatsApp numero={contacto.whatsapp} mensaje={mensaje} className={cn("boton max-w-[400px] flex-[1_1_260px]", claseWa)}>
-          <IconoWhatsApp />
-          {textoWhatsapp}
-        </BotonWhatsApp>
-      )}
-      <BotonLlamada telefono={contacto.telefono} className={cn("boton max-w-[400px] flex-[1_1_260px]", claseLlamar)}>
-        {!conWa && <IconoTelefono />}
-        <span>{textoLlamar ?? <>Llamar al&nbsp;{telefonoVisible(contacto.telefono)}</>}</span>
-      </BotonLlamada>
-    </div>
+    <BotonLlamada telefono={telefono} className={cn("btn btn-azul", compacto && "btn-compacto", className)}>
+      <IconoTelefono />
+      {children ?? telefonoTres(telefono)}
+    </BotonLlamada>
   );
+}
+
+/** boton-whatsapp: crema con borde de tinta, el secundario en todas partes. */
+export function WhatsApp({
+  numero,
+  mensaje,
+  children = "Mándenos una foto por WhatsApp",
+  compacto,
+  className,
+}: {
+  numero?: string;
+  mensaje: string;
+  children?: ReactNode;
+  compacto?: boolean;
+  className?: string;
+}) {
+  if (!numero) return null;
+  return (
+    <BotonWhatsApp numero={numero} mensaje={mensaje} className={cn("btn btn-crema", compacto && "btn-compacto", className)}>
+      <LogoWhatsApp size={22} />
+      {children}
+    </BotonWhatsApp>
+  );
+}
+
+/** boton-telefono-pintado: el número gigante pintado en la persiana (es el BotonLlamada). */
+export function TelefonoPintado({ telefono, className }: { telefono: string; className?: string }) {
+  const visible = telefonoTres(telefono);
+  return (
+    <BotonLlamada telefono={telefono} className={cn("tel-pintado", className)}>
+      <span className="sr-only">Llamar al </span>
+      {visible}
+    </BotonLlamada>
+  );
+}
+
+/** Fila de botones (con hueco de 12 px y salto de línea). */
+export function Fila({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("flex flex-wrap gap-3", className)}>{children}</div>;
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740"><g stroke="#1A1A1A" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"><g id="bici">
+<circle cx="230" cy="600" r="115" fill="none" stroke-width="12"/><circle cx="230" cy="600" r="14" fill="#1A1A1A"/>
+<circle cx="790" cy="600" r="115" fill="none" stroke-width="12"/><circle cx="790" cy="600" r="14" fill="#1A1A1A"/>
+<g class="radios" fill="none" stroke-width="4"><path d="M230 485V715M115 600H345M150 520L310 680M150 680L310 520"/><path d="M790 485V715M675 600H905M710 520L870 680M710 680L870 520"/></g>
+<path fill="none" stroke="#EE6A2C" stroke-width="26" d="M230 600L430 600L620 420L380 420L230 600M430 600L350 360M620 420L790 600M600 330L620 420"/>
+<path fill="none" stroke-width="5" d="M230 600L430 600L620 420L380 420L230 600"/>
+<path fill="#1A1A1A" d="M310 340L420 340C430 340 432 362 420 362L320 362C305 362 300 340 310 340Z"/>
+<path fill="none" stroke-width="12" d="M560 320L650 315"/>
+<rect x="640" y="330" width="250" height="150" rx="10" fill="#174489"/>
+<text x="765" y="390" text-anchor="middle" font-family="Nunito Sans,Arial,sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" stroke="none">Carpintero</text>
+<text x="765" y="428" text-anchor="middle" font-family="Nunito Sans,Arial,sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" stroke="none">persianero</text>
+<text x="765" y="462" text-anchor="middle" font-family="Nunito Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#FBF4E6" stroke="none">· Arreglos ·</text>
+<path fill="#1A1A1A" d="M430 600m-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0"/><path fill="none" stroke-width="10" d="M430 600L470 650"/>
+</g>
+<g id="ciclista">
+<path fill="#EE6A2C" d="M345 350C330 290 350 220 400 190C450 165 520 170 555 200C585 228 600 270 595 330L520 335L420 360Z"/>
+<path fill="#174489" d="M470 600C470 520 420 470 380 450L345 470C390 500 420 540 430 600Z"/>
+<path fill="#1A1A1A" d="M410 600L470 600C480 600 486 612 476 620L410 620Z"/>
+<path fill="#FBF4E6" d="M520 210C560 240 590 280 600 312L585 330C560 310 530 270 500 240Z"/>
+<path fill="#174489" d="M500 200C530 205 550 225 555 250L520 262C510 240 500 225 485 218Z"/>
+<g transform="translate(235 8) scale(0.5)"><g id="pelo"><path fill="#1A1A1A" d="M430 280C385 285 360 250 370 215C375 180 395 150 420 125C445 85 500 50 560 40C620 32 680 48 712 90C735 120 728 170 720 220C716 250 712 280 706 300L680 120C650 100 560 96 480 108C460 160 455 230 430 280Z"/><path fill="#1A1A1A" d="M372 238C350 250 345 275 360 292C375 302 395 296 405 285Z"/></g>
+<g id="cara"><path fill="#FBF4E6" d="M480 108C560 96 650 100 690 118C700 170 700 240 688 290C670 330 630 355 580 358C530 358 495 330 478 290C462 240 466 160 480 108Z"/><path fill="#FBF4E6" d="M478 205C455 190 425 195 418 220C412 245 432 268 468 262Z"/><path fill="none" stroke-width="7" d="M440 222C448 232 448 242 440 250"/><path fill="#FBF4E6" d="M568 175C572 210 590 230 606 248C614 262 600 276 585 272C574 280 556 278 548 266C540 256 548 244 558 238"/></g>
+<g id="cejas" fill="#1A1A1A"><path d="M505 170C520 150 560 152 572 168C556 168 530 170 512 180Z"/><path d="M605 162C625 148 660 152 672 166C655 166 630 166 612 174Z"/></g>
+<g id="ojos"><g class="parpados" fill="#1A1A1A" stroke="none"><circle cx="540" cy="208" r="15"/><circle cx="636" cy="203" r="15"/></g></g>
+<g id="bigote"><path fill="#1A1A1A" d="M585 270C620 266 660 274 680 300C690 318 686 338 678 352C666 330 645 316 615 312C600 310 590 314 585 318C578 312 566 308 552 310C520 314 498 330 486 352C478 336 476 314 490 296C510 272 548 266 585 270Z"/><path fill="none" stroke-width="7" d="M556 334 C575 350 598 350 614 334"/></g><path fill="#174489" d="M420 260L470 330L520 330L470 240Z"/><path fill="#174489" d="M600 330L690 290L680 350Z"/></g>
+<path fill="none" stroke-width="10" d="M80 300H20M100 360H50M90 420H10" stroke="#1A1A1A"/>
+</g></g></svg>

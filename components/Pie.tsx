@@ -1,61 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BotonLlamada, direccionLinea, enlacesLegales, listaRedes, telefonoVisible } from "@andrei-leads/core";
+import { enlacesLegales } from "@andrei-leads/core";
 
-import { anioActual } from "@/lib/anio";
-import { menu } from "@/lib/navegacion";
+import { TELEFONO_TALLER, telefonoTres } from "@/lib/telefono";
 import config from "@/site.config";
 
-const ENLACE = "inline-flex min-h-11 items-center self-start";
-
-/** Pie claro con línea arriba: nombre, descripción y dirección · páginas · teléfono, email y redes · © y legales. */
-export async function Pie() {
-  const { negocio, contacto, redes } = config;
-  const anio = await anioActual();
+/** Pie = la acera azul (Pie.dc.html): monigote mini, los dos teléfonos, dirección y legales de core. */
+export function Pie() {
+  const { negocio, contacto } = config;
+  const { direccion } = contacto;
+  const telefonos = [TELEFONO_TALLER, contacto.telefono].filter((t, i, a) => a.indexOf(t) === i);
   return (
-    <footer className="border-t border-borde px-[clamp(20px,4vw,40px)] pt-14 pb-8">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
-        <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
-          <div className="flex max-w-[44ch] flex-[1_1_280px] flex-col gap-2.5">
-            <p className="font-titulo text-xl leading-[1.2] font-bold">{negocio.nombre}</p>
-            <p className="text-[15px] text-texto-suave">{negocio.descripcionCorta}</p>
-            <p className="text-[15px] text-texto-suave">{direccionLinea(contacto.direccion, { provincia: true })}</p>
+    <footer className="border-t-4 border-texto bg-primario text-white">
+      <div className="contenedor relleno-x flex flex-wrap items-start justify-between gap-x-12 gap-y-7 pt-9 pb-7">
+        <div className="flex items-center gap-3.5">
+          <Image src="/marca/monigote-mini.svg" alt="" width={64} height={57} unoptimized className="rounded-full border-3 border-texto bg-fondo p-[5px]" />
+          <div>
+            <p className="font-titulo text-[26px] leading-none font-bold">{negocio.nombre}</p>
+            <p className="mt-1.5 text-[15px] text-fondo">Carpintero, persianero y manitas a domicilio</p>
           </div>
-          <nav aria-label="Pie" className="flex flex-col">
-            {[{ href: "/", texto: "Inicio" }, ...menu(config)].map((e) => (
-              <Link key={e.href} href={e.href} className={`${ENLACE} text-[15.5px] font-semibold no-underline hover:underline`}>
-                {e.texto}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex flex-col text-[15.5px]">
-            <BotonLlamada telefono={contacto.telefono} className={`${ENLACE} font-bold tabular-nums underline underline-offset-4`}>
-              {telefonoVisible(contacto.telefono)}
-            </BotonLlamada>
-            <a href={`mailto:${contacto.email}`} className={`${ENLACE} underline underline-offset-4 [overflow-wrap:anywhere]`}>
-              {contacto.email}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          {telefonos.map((t) => (
+            <a key={t} href={`tel:${t}`} className="font-titulo text-[30px] font-bold text-white tabular-nums no-underline hover:text-white hover:underline">
+              {telefonoTres(t)}
             </a>
-            {listaRedes(redes).map((r) => (
-              <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className={`${ENLACE} underline underline-offset-4`}>
-                {r.texto}
-              </a>
-            ))}
-          </div>
+          ))}
+          <span className="text-[15px] text-fondo">
+            {direccion.calle.replace(/^Calle /, "C/ ")} · {direccion.cp} {direccion.ciudad}
+          </span>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-borde pt-5 text-[13.5px] text-texto-suave">
-          <p>
-            © {anio} {negocio.nombreLegal} · NIF {negocio.nif}
-          </p>
-          <ul className="flex flex-wrap gap-x-4">
-            {enlacesLegales.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-11 items-center underline underline-offset-[3px]">
-                  {l.texto}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <nav aria-label="Legal" className="flex flex-col text-[15px]">
+          {enlacesLegales.map((e) => (
+            <Link key={e.href} href={e.href} className="inline-flex min-h-11 items-center text-fondo underline underline-offset-[3px] hover:text-white">
+              {e.texto}
+            </Link>
+          ))}
+        </nav>
       </div>
+      <p className="border-t-2 border-noche px-[clamp(16px,4vw,40px)] py-3.5 text-center text-[13px] text-fondo">Arreglos a domicilio en {contacto.direccion.ciudad}</p>
     </footer>
   );
 }

@@ -1,46 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Pareja } from "@/components/Botones";
-import { Marco } from "@/components/Marco";
+import { Llamar, WhatsApp } from "@/components/Botones";
+import { Pose } from "@/components/Pose";
 import { MENSAJE_NO_ENCONTRADA } from "@/lib/mensajes";
 import config from "@/site.config";
 
-// Next añade noindex a toda respuesta 404. Aquí se anulan el robots y el canonical «/» del layout.
-export const metadata: Metadata = {
-  title: "Página no encontrada",
-  robots: null,
-  alternates: { canonical: null },
-};
+// Next ya pone noindex en todo 404; así no hereda el robots ni el canonical «/» del layout.
+export const metadata: Metadata = { title: "Página no encontrada", robots: null, alternates: { canonical: null } };
 
-/** 404 (encargo §7): campo pleno a casi toda la altura, h1, «Aquí no hay nada que arreglar.», enlaces en píldoras y la pareja. */
+const ENLACES = [
+  { href: "/", texto: "Ir al inicio" },
+  { href: "/servicios", texto: "Ver los arreglos" },
+  { href: "/contacto", texto: "Contacto" },
+];
+
+/** 404 (NoEncontrada.dc.html): el monigote rascándose la cabeza. */
 export default function NotFound() {
+  const { contacto } = config;
   return (
-    <Marco>
-      <section className="campo-pleno flex min-h-[88svh] items-center px-[clamp(20px,4vw,40px)] pt-[120px] pb-20">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-[18px]">
-          {/* El diseño la pone en JetBrains Mono: va en la fuente de texto para no cargar una tercera fuente. */}
-          <p className="text-sm font-semibold tracking-[0.08em] uppercase">Error 404</p>
-          <h1 className="max-w-[14ch] font-titulo text-display leading-[1.04] font-bold tracking-[-0.03em]">No encontramos esta página</h1>
-          <p className="text-[clamp(1.1rem,1rem+0.5vw,1.4rem)]">Aquí no hay nada que arreglar.</p>
-          <nav aria-label="Enlaces útiles">
-            <ul className="flex flex-wrap gap-2.5">
-              {[
-                { href: "/", texto: "Inicio" },
-                { href: "/servicios", texto: "Servicios" },
-                { href: "/contacto", texto: "Contacto" },
-              ].map((e) => (
+    <main>
+      <section className="lamas px-[clamp(16px,4vw,40px)] pt-9 pb-14">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-12 gap-y-6">
+          <Pose
+            pose="rascandose"
+            preload
+            sizes="(min-width: 640px) 480px, 90vw"
+            className="w-full max-w-[480px] flex-[1_1_280px] rounded-[20px] border-3 border-texto bg-fondo"
+          />
+          <div className="flex flex-[1_1_360px] flex-col gap-4">
+            <h1 className="m-0 font-titulo text-h1-interior leading-none font-bold">Uy, esto no lo encontramos… y mire que buscamos</h1>
+            <p className="m-0 text-[19px] leading-[1.45] font-bold">
+              Esta página no existe o se ha movido. Pero el Manitas sí está: llámelo y se lo arregla.
+            </p>
+            <ul className="m-0 flex list-none flex-wrap gap-x-[22px] gap-y-2.5 p-0 text-lg font-black">
+              {ENLACES.map((e) => (
                 <li key={e.href}>
-                  <Link href={e.href} className="inline-flex min-h-12 items-center rounded-full bg-(--color-velo-pleno) px-5 font-semibold no-underline">
+                  <Link href={e.href} className="inline-flex min-h-11 items-center text-texto underline decoration-2 underline-offset-4">
                     {e.texto}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
-          <Pareja contacto={config.contacto} mensaje={MENSAJE_NO_ENCONTRADA} tono="pleno" className="mt-3" />
+            <div className="flex flex-wrap gap-3">
+              <Llamar telefono={contacto.telefono} />
+              <WhatsApp numero={contacto.whatsapp} mensaje={MENSAJE_NO_ENCONTRADA}>
+                Escribir por WhatsApp
+              </WhatsApp>
+            </div>
+          </div>
         </div>
       </section>
-    </Marco>
+    </main>
   );
 }

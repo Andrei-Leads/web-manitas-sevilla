@@ -1,63 +1,76 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { etiquetaOrigen, iniciales, listaY, metadatosPagina } from "@andrei-leads/core";
+import { metadatosPagina } from "@andrei-leads/core";
 
-import { Foto } from "@/components/base/Foto";
-import { Pareja } from "@/components/Botones";
-import { Marco } from "@/components/Marco";
-import { CabeceraPlena } from "@/components/secciones/CabeceraPlena";
-import { Cifras } from "@/components/secciones/Cifras";
-import { CtaFinal } from "@/components/secciones/CtaFinal";
-import { Garantias } from "@/components/secciones/Garantias";
+import { Llamar, WhatsApp } from "@/components/Botones";
+import { Cartel } from "@/components/Cartel";
+import { Pose } from "@/components/Pose";
+import { CabeceraInterior } from "@/components/secciones/CabeceraInterior";
+import { Cierre } from "@/components/secciones/Cierre";
 import { mensajeInicio } from "@/lib/mensajes";
-import { cifras } from "@/lib/textos";
+import { DETALLE_GARANTIA, PIE_FOTO, TITULO_GARANTIA } from "@/lib/textos";
 import config from "@/site.config";
 
-export const metadata: Metadata = metadatosPagina(config, { ruta: "/empresa", titulo: "Quiénes somos" });
+export const metadata: Metadata = metadatosPagina(config, { ruta: "/empresa", titulo: "El taller" });
 
-/**
- * /empresa (encargo §7): cifras grandes en la cabecera, historia con las fotos del taller en carrusel
- * 3:2, equipo (iniciales sin foto; nunca una cara de IA), garantías con marcas y CTA final. Sin
- * historia ni fotos, solo la frase de las zonas (la descripción ya está en la entradilla).
- */
+const GIROS_FOTO = ["-2deg", "1.6deg", "-1deg", "2deg"];
+const GIROS_GARANTIA = ["-0.8deg", "0.6deg", "-0.4deg"];
+
+/** «El taller» (Empresa.dc.html): quién viene a su casa, las fotos del taller y lo que se cumple. */
 export default function Page() {
-  const { negocio, empresa, contacto, zonas } = config;
-  const mensaje = mensajeInicio(contacto);
-  const conHistoria = empresa.historia.length > 0 || empresa.imagenes.length > 0;
-  return (
-    <Marco actual="empresa">
-      <CabeceraPlena
-        migas={[
-          { href: "/", texto: "Inicio" },
-          { href: "/empresa", texto: "Empresa" },
-        ]}
-        titulo="Quiénes somos"
-        entradilla={negocio.descripcionCorta}
-      >
-        <Cifras cifras={cifras(config)} className="mt-6" />
-        <Pareja contacto={contacto} mensaje={mensaje} tono="pleno" className="mt-4" />
-      </CabeceraPlena>
+  const { contacto, empresa, garantias } = config;
+  const [entradilla, ...historia] = empresa.historia;
 
-      {conHistoria && (
-        <section aria-labelledby={empresa.historia.length > 0 ? "h2-historia" : undefined} aria-label={empresa.historia.length > 0 ? undefined : "El taller"} className="seccion">
-          <div className="contenedor flex flex-wrap items-start gap-[clamp(28px,5vw,72px)]">
-            {empresa.historia.length > 0 && (
-              <div className="flex max-w-[62ch] flex-[1_1_360px] flex-col gap-4">
-                <h2 id="h2-historia" className="h2">
-                  Nuestra historia
+  return (
+    <main>
+      <CabeceraInterior migas={[{ href: "/", texto: "Inicio" }, { texto: "El taller" }]}>
+        <div className="flex flex-wrap items-center gap-x-12 gap-y-5">
+          <div className="flex flex-[1_1_360px] flex-col gap-3.5">
+            <h1 className="m-0 font-titulo text-h1-interior leading-none font-bold">El taller</h1>
+            {entradilla && <p className="m-0 text-xl leading-[1.45] font-bold">{entradilla}</p>}
+          </div>
+          <Pose
+            pose="bici"
+            preload
+            sizes="(min-width: 640px) 420px, 90vw"
+            className="w-full max-w-[420px] flex-[1_1_280px] rounded-[18px] border-3 border-texto bg-fondo"
+          />
+        </div>
+      </CabeceraInterior>
+
+      {(historia.length > 0 || empresa.imagenes.length > 0) && (
+        <section aria-labelledby="t-historia" className="px-[clamp(16px,4vw,40px)] py-[52px]">
+          <div className="contenedor flex flex-wrap items-start gap-x-14 gap-y-10">
+            {historia.length > 0 && (
+              <div className="flex flex-[1_1_360px] flex-col gap-4 text-[19px] leading-[1.6]">
+                <h2 id="t-historia" className="h2-ficha text-primario">
+                  Quién viene a su casa
                 </h2>
-                {empresa.historia.map((p) => (
-                  <p key={p} className="text-entradilla text-pretty">
+                {historia.map((p) => (
+                  <p key={p} className="m-0">
                     {p}
                   </p>
                 ))}
               </div>
             )}
             {empresa.imagenes.length > 0 && (
-              <ul className="carril-ancho min-w-0 flex-[1_1_420px]">
-                {empresa.imagenes.map((img) => (
-                  <li key={img.src} className="min-w-0">
-                    <Foto imagen={img} proporcion="3/2" sizes="(min-width: 1024px) 560px, calc(100vw - 40px)" />
+              <ul
+                className="m-0 grid flex-[1_1_380px] list-none grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-x-[22px] gap-y-[26px] p-0"
+              >
+                {empresa.imagenes.map((img, i) => (
+                  <li key={img.src}>
+                    <Cartel como="figure" giro={GIROS_FOTO[i % GIROS_FOTO.length]} celo="izquierdo" className="m-0 bg-superficie px-2.5 pt-2.5 pb-3.5">
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={600}
+                        height={450}
+                        quality={90}
+                        sizes="(min-width: 1024px) 280px, (min-width: 520px) 45vw, 90vw"
+                        className="block aspect-[4/3] h-auto w-full object-cover"
+                      />
+                      {PIE_FOTO[img.src] && <figcaption className="mt-2.5 font-titulo text-lg font-semibold">{PIE_FOTO[img.src]}</figcaption>}
+                    </Cartel>
                   </li>
                 ))}
               </ul>
@@ -66,43 +79,35 @@ export default function Page() {
         </section>
       )}
 
-      {!conHistoria && zonas.length > 0 && (
-        <section aria-label="Dónde montamos" className="seccion">
-          <p className="contenedor max-w-[62ch] font-titulo text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-[1.35]">Montamos en {listaY(zonas)}.</p>
-        </section>
-      )}
-
-      {empresa.equipo.length > 0 && (
-        <section aria-labelledby="h2-equipo" className="pb-[clamp(56px,8vw,104px)]">
-          <div className="contenedor flex flex-col gap-6">
-            <h2 id="h2-equipo" className="h3-seccion">
-              El equipo
-            </h2>
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-3">
-              {empresa.equipo.map((p) => (
-                <li key={p.nombre} className="flex items-center gap-3.5 rounded-tarjeta bg-superficie p-3.5">
-                  {p.foto ? (
-                    <Image src={p.foto.src} alt={p.foto.alt} width={64} height={64} sizes="64px" quality={60} className="size-16 flex-none rounded-full object-cover" />
-                  ) : (
-                    <span aria-hidden="true" className="grid size-16 flex-none place-items-center rounded-full bg-alterna font-titulo text-xl font-bold">
-                      {iniciales(p.nombre)}
-                    </span>
-                  )}
-                  <span className="flex min-w-0 flex-col">
-                    <strong className="font-titulo text-lg font-bold">{p.nombre}</strong>
-                    {p.cargo && <span className="text-sm text-texto-suave">{p.cargo}</span>}
-                    {/* La foto de 64 px no admite la píldora de Foto: la etiqueta de origen va en texto (AI Act, art. 50.4). */}
-                    {p.foto && etiquetaOrigen(p.foto) && <span className="text-xs text-texto-suave">{etiquetaOrigen(p.foto)}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      {garantias.length > 0 && (
+        <section aria-labelledby="t-gar" className="border-t-4 border-texto bg-primario px-[clamp(16px,4vw,40px)] py-[52px]">
+          <div className="contenedor flex flex-wrap items-center gap-x-12 gap-y-[30px]">
+            <Pose
+              pose="pulgar"
+              sizes="(min-width: 640px) 380px, 90vw"
+              className="asoma-y w-full max-w-[380px] flex-[1_1_260px] rounded-[18px] border-3 border-texto bg-persiana"
+            />
+            <div className="flex flex-[1_1_380px] flex-col gap-4">
+              <h2 id="t-gar" className="h2-ficha text-white">
+                Lo que ponemos en los carteles, lo cumplimos
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-4 p-0">
+                {garantias.map((g, i) => (
+                  <Cartel key={g} como="li" giro={GIROS_GARANTIA[i % GIROS_GARANTIA.length]} celo="ninguno" pega={false} className="bg-superficie px-[18px] py-3.5">
+                    <p className="m-0 text-xl font-black tracking-[.03em] uppercase">{TITULO_GARANTIA[g] ?? g}</p>
+                    {DETALLE_GARANTIA[g] && <p className="mt-1 mb-0 text-[17px]">{DETALLE_GARANTIA[g]}</p>}
+                  </Cartel>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       )}
 
-      <Garantias garantias={config.garantias} acreditaciones={config.acreditaciones} marcas={config.marcas} />
-      <CtaFinal contacto={contacto} mensaje={mensaje} />
-    </Marco>
+      <Cierre titulo="¿Le hace falta un manitas?" telefono={contacto.telefono}>
+        <Llamar telefono={contacto.telefono}>Llamar ahora</Llamar>
+        <WhatsApp numero={contacto.whatsapp} mensaje={mensajeInicio(contacto)} />
+      </Cierre>
+    </main>
   );
 }
