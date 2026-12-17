@@ -233,7 +233,7 @@ export default defineSiteConfig({
   ],
   proceso: [
     { titulo: "Nos llama o nos manda una foto", texto: "Por teléfono o por WhatsApp, como le venga mejor." },
-    { titulo: "Vamos en bici", texto: "Al día siguiente o antes, con la caja de herramientas." },
+    { titulo: "Vamos en bici, al día siguiente o antes", texto: "Con la caja de herramientas en el cajón azul." },
     { titulo: "Se lo dejamos arreglado y limpio", texto: "Y recogido. Trabajos garantizados." },
   ],
   acreditaciones: [],
