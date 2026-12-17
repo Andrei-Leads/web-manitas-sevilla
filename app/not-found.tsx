@@ -24,8 +24,9 @@ export default function NotFound() {
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-12 gap-y-6">
           <Pose
             pose="rascandose"
+            preload
             sizes="(min-width: 640px) 480px, 90vw"
-            className="asoma-y w-full max-w-[480px] flex-[1_1_280px] rounded-[20px] border-3 border-texto bg-fondo"
+            className="w-full max-w-[480px] flex-[1_1_280px] rounded-[20px] border-3 border-texto bg-fondo"
           />
           <div className="flex flex-[1_1_360px] flex-col gap-4">
             <h1 className="m-0 font-titulo text-h1-interior leading-none font-bold">Uy, esto no lo encontramos… y mire que buscamos</h1>

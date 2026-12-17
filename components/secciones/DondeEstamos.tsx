@@ -61,7 +61,7 @@ export function DondeEstamos() {
           </dl>
           <a
             href={urlComoLlegar(contacto)}
-            className="inline-flex min-h-11 items-center self-start text-lg font-extrabold underline underline-offset-4"
+            className="inline-flex min-h-11 items-center self-start text-lg font-extrabold text-primario underline underline-offset-4 hover:text-noche"
           >
             Cómo llegar
           </a>

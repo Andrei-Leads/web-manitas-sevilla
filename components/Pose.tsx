@@ -7,8 +7,10 @@ export type NombrePose = "telefono" | "rascandose" | "bici" | "pulgar";
 /**
  * Poses estáticas del monigote (public/marca/monigote-*.svg, 1000 × 740). Decorativas
  * (`alt=""`): el texto de al lado ya dice lo mismo. SVG sin optimizar (next/image no los toca).
+ * `preload` en la que queda arriba del todo de su página (LCP), y ahí sin «asoma»: la animación
+ * de entrada retrasa el LCP (/empresa: 3,1 s con ella, 1,8 s sin ella).
  */
-export function Pose({ pose, className, sizes }: { pose: NombrePose; className?: string; sizes?: string }) {
+export function Pose({ pose, className, sizes, preload }: { pose: NombrePose; className?: string; sizes?: string; preload?: boolean }) {
   return (
     <Image
       src={`/marca/monigote-${pose}.svg`}
@@ -16,6 +18,7 @@ export function Pose({ pose, className, sizes }: { pose: NombrePose; className?:
       width={1000}
       height={740}
       unoptimized
+      preload={preload}
       sizes={sizes}
       className={cn("h-auto", className)}
     />

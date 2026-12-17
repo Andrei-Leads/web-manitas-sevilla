@@ -31,8 +31,9 @@ export default function Page() {
           </div>
           <Pose
             pose="bici"
+            preload
             sizes="(min-width: 640px) 420px, 90vw"
-            className="asoma w-full max-w-[420px] flex-[1_1_280px] rounded-[18px] border-3 border-texto bg-fondo"
+            className="w-full max-w-[420px] flex-[1_1_280px] rounded-[18px] border-3 border-texto bg-fondo"
           />
         </div>
       </CabeceraInterior>

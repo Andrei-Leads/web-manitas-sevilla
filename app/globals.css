@@ -65,11 +65,9 @@
   blockquote {
     text-wrap: pretty;
   }
+  /* Los enlaces heredan el color: el aviso de cookies y el mapa de core van sobre fondos propios. */
   a {
-    color: var(--color-primario);
-  }
-  a:hover {
-    color: var(--color-noche);
+    color: inherit;
   }
   /* Foco: anillo azul marco de 3 px con separación crema (Sistema · Botones y estados). */
   a:focus-visible,
@@ -243,6 +241,7 @@
     line-height: 1.65;
   }
   .lectura-legal a {
+    color: var(--color-primario);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

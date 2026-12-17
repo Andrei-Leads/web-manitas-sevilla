@@ -13,11 +13,11 @@ import config from "@/site.config";
  * WhatsApp; en móvil, solo el rótulo (el menú va en la barra de abajo).
  */
 export function Cabecera() {
-  const { contacto, negocio } = config;
+  const { contacto } = config;
   return (
     <header className="border-b-4 border-texto bg-persiana">
       <div className="contenedor relleno-x flex flex-wrap items-center justify-between gap-5 pt-3.5 pb-3">
-        <Link href="/" aria-label={`${negocio.nombre}, inicio`} className="flex items-center gap-3 text-primario no-underline">
+        <Link href="/" className="flex items-center gap-3 text-primario no-underline">
           <Image
             src="/marca/monigote-mini.svg"
             alt=""
