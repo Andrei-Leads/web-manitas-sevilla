@@ -26,6 +26,14 @@ export const TITULO_GARANTIA: Record<string, string> = {
   "Vamos en bici: servicio ecológico": "Vamos en bici",
 };
 
+/** Pie de cada foto de /empresa (Empresa.dc.html), por archivo. Sin pie, la foto sale sin él. */
+export const PIE_FOTO: Record<string, string> = {
+  "/fotos/local-rico-cejudo.webp": "La puerta del taller, en Rico Cejudo",
+  "/fotos/bici-persianero.webp": "La bici del cajón azul",
+  "/fotos/persiana-mural.webp": "El monigote, en la persiana",
+  "/fotos/local-coche.webp": "El coche, con el monigote en el capó",
+};
+
 /** El servicio destacado del escaparate («Lo que más nos piden»). */
 export const SLUG_DESTACADO = "persianas";
 

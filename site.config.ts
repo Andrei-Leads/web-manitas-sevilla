@@ -240,16 +240,17 @@ export default defineSiteConfig({
   garantias: ["Trabajos garantizados", "Servicio rápido y limpio", "Vamos en bici: servicio ecológico"],
   marcas: [],
   empresa: {
-    historia: [ // PROVISIONAL: revisar con el dueño
+    historia: [ // PROVISIONAL: revisar con el dueño. El 1.º es la entradilla de /empresa; el resto, «Quién viene a su casa».
       "Un taller pequeño de barrio, de los de toda la vida, en la calle Rico Cejudo. Aquí se arregla de todo.",
-      "Casi nunca estamos en el taller: estamos en casa de alguien. Por eso en la puerta hay un cartel que dice «Estoy en la calle».",
-      "Vamos en bici, con el cajón azul lleno de herramientas. Y el señor del bigote de la persiana es el Manitas.",
+      "Casi nunca estamos en el taller: estamos en casa de alguien, colgando un cuadro, cambiando la cinta de una persiana o montando un mueble. Por eso en la puerta hay un cartel que dice «Estoy en la calle».",
+      "Vamos en bici, con el cajón azul lleno de herramientas. Si hace falta algo grande, vamos en el coche del monigote.",
+      "Y el señor del bigote de la persiana es el Manitas. Lo pintaron en la persiana del taller y ahora también vive en esta web.",
     ],
     imagenes: [
       { src: "/fotos/local-rico-cejudo.webp", alt: "Fachada naranja del taller con la persiana pintada y el rótulo de letras azules", origen: "ficha-google" },
       { src: "/fotos/bici-persianero.webp", alt: "Bici naranja con un cajón azul rotulado «Carpintero persianero · Arreglos»", origen: "ficha-google" },
       { src: "/fotos/persiana-mural.webp", alt: "Persiana del taller pintada con el monigote del Manitas y el teléfono", origen: "ficha-google" },
-      { src: "/fotos/local-coche.webp", alt: "Coche azul y naranja con el monigote en el capó, frente al taller", origen: "ficha-google" },
+      { src: "/fotos/local-coche.webp", alt: "Coche azul y naranja con el monigote pintado en el capó, aparcado frente al taller", origen: "ficha-google" },
     ],
     equipo: [],
   },
