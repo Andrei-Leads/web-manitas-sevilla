@@ -1,0 +1,246 @@
+/*
+ * «La persiana»: lo que solo funciona como CSS (texturas, keyframes y animaciones con scroll).
+ * Viene de estilos/persiana.css del canvas. Solo se animan transform y opacity; el estado por
+ * defecto es el visible y, con «reducir movimiento», todo queda quieto en su estado final.
+ */
+
+/* ---------- Lamas de la persiana: CSS, 0 bytes de imagen ---------- */
+.lamas {
+  background-color: var(--color-persiana);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 10px,
+    rgb(26 26 26 / 0.16) 10px 12px,
+    rgb(255 255 255 / 0.12) 12px 13px
+  );
+}
+.lamas-azul {
+  background-color: var(--color-primario);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 8px,
+    rgb(0 0 0 / 0.28) 8px 10px,
+    rgb(255 255 255 / 0.14) 10px 11px
+  );
+}
+
+/* ---------- Botones: suben al pasar, bajan a su sombra al pulsar (120 ms) ---------- */
+.btn {
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    background-color 0.12s;
+}
+.btn:hover {
+  transform: translate(-1px, -2px);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-texto) !important;
+}
+.tel-pintado {
+  transition: transform 0.15s;
+}
+.tel-pintado:hover {
+  transform: scale(1.02);
+}
+
+/* ---------- Carteles: se enderezan al pasar ---------- */
+.cartel {
+  transition:
+    rotate 0.2s ease-out,
+    scale 0.2s ease-out;
+}
+a.cartel:hover,
+.cartel:hover {
+  rotate: 0deg;
+  scale: 1.015;
+}
+
+/* ---------- Apariciones con el scroll (solo si el navegador las entiende) ---------- */
+@keyframes pegar {
+  from {
+    transform: rotate(5deg) scale(0.9);
+    opacity: 0;
+  }
+}
+@keyframes asoma {
+  from {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+}
+@keyframes asoma-y {
+  from {
+    transform: translateY(35%);
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .pega {
+    animation: pegar 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .asoma {
+    animation: asoma 0.4s ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  .asoma-y {
+    animation: asoma-y 0.4s ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* ---------- Barra móvil: entra desde abajo al cargar ---------- */
+@keyframes entra {
+  from {
+    transform: translateY(100%);
+  }
+}
+.barra {
+  animation: entra 0.4s ease-out 0.3s both;
+}
+
+/* ---------- Preguntas: el «+» gira al abrir ---------- */
+details .mas {
+  transition: transform 0.2s;
+}
+details[open] .mas {
+  transform: rotate(45deg);
+}
+
+/* ---------- Menú (popover nativo) ---------- */
+.menu-panel {
+  position: fixed;
+  inset: auto 10px calc(76px + env(safe-area-inset-bottom)) 10px;
+  margin: 0;
+  width: auto;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+.menu-panel:popover-open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+@starting-style {
+  .menu-panel:popover-open {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- El monigote del hero (SVG en línea) ---------- */
+/* Tres martillazos desde el codo (95, 478) y quieto. */
+.monigote .brazo-martillo {
+  transform-box: view-box;
+  transform-origin: 95px 478px;
+  animation: martillo 0.38s cubic-bezier(0.5, 0, 0.8, 0.4) 0.6s 3;
+}
+@keyframes martillo {
+  0% {
+    transform: rotate(0);
+  }
+  58% {
+    transform: rotate(15deg);
+  }
+  68% {
+    transform: rotate(12deg);
+  }
+  78% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+/* «¡TOC!» sincronizado con cada golpe; invisible en reposo. */
+.monigote .toc {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: toc 0.38s linear 0.6s 3;
+}
+@keyframes toc {
+  0%,
+  52% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Parpadeo: el único bucle permitido. */
+.monigote .parpados {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeo 6.2s 2s infinite;
+}
+@keyframes parpadeo {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+/* Bigote: se menea al pasar el ratón o al tocar. */
+.monigote .bigote {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+}
+.monigote:hover .bigote,
+.monigote:active .bigote {
+  animation: menea 0.3s ease-in-out;
+}
+@keyframes menea {
+  25% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* ---------- La persiana del hero sube al bajar por la página ---------- */
+@keyframes sube {
+  to {
+    transform: translateY(-55%) scaleY(0.4);
+  }
+}
+@supports (animation-timeline: view()) {
+  .persiana-sube {
+    animation: sube linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+/* ---------- Reducir movimiento: todo quieto en su estado final ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
