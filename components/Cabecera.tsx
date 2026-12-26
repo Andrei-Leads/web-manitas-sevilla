@@ -22,7 +22,7 @@ export function Cabecera() {
             src="/marca/monigote-mini.svg"
             alt=""
             width={52}
-            height={46}
+            height={53}
             unoptimized
             className="flex-none rounded-full border-3 border-texto bg-fondo p-1"
           />
