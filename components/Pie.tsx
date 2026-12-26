@@ -14,7 +14,7 @@ export function Pie() {
     <footer className="border-t-4 border-texto bg-primario text-white">
       <div className="contenedor relleno-x flex flex-wrap items-start justify-between gap-x-12 gap-y-7 pt-9 pb-7">
         <div className="flex items-center gap-3.5">
-          <Image src="/marca/monigote-mini.svg" alt="" width={64} height={57} unoptimized className="rounded-full border-3 border-texto bg-fondo p-[5px]" />
+          <Image src="/marca/monigote-mini.svg" alt="" width={64} height={65} unoptimized className="rounded-full border-3 border-texto bg-fondo p-[5px]" />
           <div>
             <p className="font-titulo text-[26px] leading-none font-bold">{negocio.nombre}</p>
             <p className="mt-1.5 text-[15px] text-fondo">Carpintero, persianero y manitas a domicilio</p>

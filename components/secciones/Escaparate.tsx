@@ -69,7 +69,7 @@ export function Escaparate() {
                 src="/marca/monigote-pulgar.svg"
                 alt=""
                 width={220}
-                height={163}
+                height={150}
                 unoptimized
                 className="h-auto w-[220px] self-center border-[2.5px] border-texto bg-persiana"
               />

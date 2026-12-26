@@ -2,7 +2,7 @@
 
 Web hecha desde cero a partir del encargo de Claude Design «manitas-la-persiana» (no viene de un
 template de `kit`). Core `@andrei-leads/core` ^0.9.0. Estilo del local: persiana naranja, rótulo
-azul, papel crema y el monigote del mural (permiso de Ysst para usar el dibujo, 16/12/2026; el SVG
+azul, papel crema y el monigote del mural (permiso de Ysst para usar el dibujo, 16/12/2026; el dibujo
 va sin la firma del pintor).
 
 ## 1. Datos pendientes del cliente (no inventar)
@@ -24,13 +24,15 @@ Todos marcados con `// PROVISIONAL` o `// PENDIENTE` en `site.config.ts`:
 
 ## 2. Piezas propias de este diseño
 
-- `components/Monigote.tsx`: el monigote principal en SVG inline. **No cambiar el dibujo** y
-  conservar los `id` y clases de los grupos animables (`brazo-martillo`, `toc`, `parpados`, `bigote`).
-- Animaciones solo con CSS en `app/persiana.css` (transform y opacity): tres martillazos y quieto,
-  parpadeo como único bucle, bigote al pasar o tocar, persiana que sube con el scroll y carteles que
-  se pegan (`animation-timeline: view()` dentro de `@supports`). Con movimiento reducido, todo quieto.
-  El `<h1>`, el teléfono y los botones del hero no se mueven nunca.
-- Poses estáticas en `public/marca/` e iconos de servicio en `public/iconos/<slug>.svg` (sin icono,
+- `components/Monigote.tsx` y `MonigoteAnimado.tsx`: el monigote del hero. Se ve el dibujo quieto
+  (`public/monigote/reposo.webp`) y, tras cargar la página, el vídeo de los martillazos. **No cambiar el dibujo.**
+- El resto de animaciones, solo con CSS en `app/persiana.css` (transform y opacity): persiana que sube con
+  el scroll y carteles que se pegan (`animation-timeline: view()` dentro de `@supports`). Con movimiento
+  reducido, todo quieto. El `<h1>`, el teléfono y los botones del hero no se mueven nunca.
+- Poses y cabeza mini en `public/marca/`: el dibujo definitivo aprobado por el cliente (26/12/2026), con sus
+  tres colores propios (#FD741B, #ECEAE8, #141414; no pasarlos a los tokens). El favicon sale de la mini
+  (`app/icon.svg`, `app/icon1.png` de 32 px y `app/apple-icon.png` de 180 px sobre crema).
+- Poses estáticas e iconos de servicio en `public/iconos/<slug>.svg` (sin icono,
   sale el de «manitas para todo»).
 - Textos fijos del canvas que no están en el contrato: `lib/textos.ts` (lista del taller, frase del
   dueño, garantías, extras por servicio, pies de foto). Mensajes de WhatsApp de usted: `lib/mensajes.ts`.
