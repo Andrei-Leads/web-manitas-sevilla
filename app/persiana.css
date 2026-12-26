@@ -138,87 +138,20 @@ details[open] .mas {
   }
 }
 
-/* ---------- El monigote del hero (SVG en línea) ---------- */
-/* Tres martillazos desde el codo (95, 478) y quieto. */
-.monigote .brazo-martillo {
-  transform-box: view-box;
-  transform-origin: 95px 478px;
-  animation: martillo 0.38s cubic-bezier(0.5, 0, 0.8, 0.4) 0.6s 3;
-}
-@keyframes martillo {
-  0% {
-    transform: rotate(0);
-  }
-  58% {
-    transform: rotate(15deg);
-  }
-  68% {
-    transform: rotate(12deg);
-  }
-  78% {
-    transform: rotate(15deg);
-  }
-  100% {
-    transform: rotate(0);
-  }
-}
-/* «¡TOC!» sincronizado con cada golpe; invisible en reposo. */
-.monigote .toc {
-  transform-box: fill-box;
-  transform-origin: center;
+/* ---------- El monigote del hero ---------- */
+/* El dibujo quieto se ve desde el primer momento; la animación (canvas) aparece encima, sin salto,
+   cuando su primer fotograma está pintado, y desaparece al acabar (components/MonigoteAnimado.tsx).
+   Chrome, Edge y Firefox: <video> WebM con transparencia propia; Safari: canvas WebGL. */
+.monigote canvas,
+.monigote video {
   opacity: 0;
-  animation: toc 0.38s linear 0.6s 3;
 }
-@keyframes toc {
-  0%,
-  52% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  62% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-  90% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-  }
+.monigote[data-anima="si"] canvas,
+.monigote[data-anima="si"] video {
+  opacity: 1;
 }
-/* Parpadeo: el único bucle permitido. */
-.monigote .parpados {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: parpadeo 6.2s 2s infinite;
-}
-@keyframes parpadeo {
-  0%,
-  95%,
-  100% {
-    transform: scaleY(1);
-  }
-  97% {
-    transform: scaleY(0.1);
-  }
-}
-/* Bigote: se menea al pasar el ratón o al tocar. */
-.monigote .bigote {
-  transform-box: fill-box;
-  transform-origin: 50% 40%;
-}
-.monigote:hover .bigote,
-.monigote:active .bigote {
-  animation: menea 0.3s ease-in-out;
-}
-@keyframes menea {
-  25% {
-    transform: rotate(4deg);
-  }
-  75% {
-    transform: rotate(-4deg);
-  }
+.monigote[data-anima="si"] img {
+  visibility: hidden;
 }
 
 /* ---------- La persiana del hero sube al bajar por la página ---------- */
