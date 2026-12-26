@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 /**
  * Animación del monigote (ver components/Monigote.tsx). Dos caminos, según el navegador:
  *
- * - Chrome, Edge y Firefox: un <video> WebM VP9 con transparencia propia (248 KB). El navegador lo
+ * - Chrome, Edge y Firefox: un <video> WebM VP9 con transparencia propia (283 KB). El navegador lo
  *   decodifica y lo compone fuera del hilo principal: 0 ms de bloqueo.
  * - Safari (Mac, iPhone y todos los navegadores de iOS) no pinta la transparencia de WebM. Ahí va un
- *   vídeo «stacked alpha» (color arriba, transparencia abajo en gris; AV1 de 199 KB o H.264 de
- *   203 KB) que un shader WebGL compone en un canvas. Todos esos aparatos tienen GPU.
+ *   vídeo «stacked alpha» (color arriba, transparencia abajo en gris; AV1 de 244 KB o H.264 de
+ *   256 KB) que un shader WebGL compone en un canvas. Todos esos aparatos tienen GPU.
  *
  * Solo empieza si: no hay «reducir movimiento», no hay ahorro de datos ni conexión 2G, la página
  * ya cargó y el monigote está a la vista. Si algo falla (sin WebGL, sin vídeo), se queda el dibujo.

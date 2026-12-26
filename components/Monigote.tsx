@@ -2,15 +2,16 @@ import { MonigoteAnimado } from "@/components/MonigoteAnimado";
 
 /**
  * El monigote del hero: el dibujo definitivo de Ysst (26/12/2026) animado como dibujo 2D (tres
- * martillazos con todo el cuerpo y vuelve a la postura del dibujo).
+ * martillazos con todo el cuerpo y vuelve, con un movimiento natural, a la postura exacta del dibujo).
  *
  * Rápido por diseño:
  * - Lo primero que se ve es el dibujo quieto (`/monigote/reposo.webp`, 29 KB, fondo transparente).
  *   Es lo que ven siempre quienes tienen «reducir movimiento» o el ahorro de datos.
  * - La animación (`MonigoteAnimado`) no se descarga hasta que la página ha cargado del todo y el
- *   monigote está en pantalla. Son vídeos «stacked alpha» (color arriba, transparencia abajo: AV1
- *   de 190 KB o H.264 de 205 KB) que un canvas WebGL compone sobre las lamas de la persiana.
- * - El último fotograma es el dibujo quieto: al acabar, el canvas se quita y queda la imagen.
+ *   monigote está en pantalla. Vídeo con transparencia sobre las lamas de la persiana (detalles en
+ *   MonigoteAnimado).
+ * - El primer y el último fotograma son el dibujo quieto: empieza y acaba sin salto, y al acabar
+ *   se quita el vídeo y queda la imagen.
  *
  * El h1, el teléfono y los botones no se mueven nunca.
  */
